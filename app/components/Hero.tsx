@@ -10,7 +10,7 @@ export default function Hero() {
           </div>
 
           <h1>
-            Close to everything.
+            Close to everything.{" "}
             <span className="mb-5 block max-w-[500px] text-[#d0dee4]">
               A place to get away from it all.
             </span>

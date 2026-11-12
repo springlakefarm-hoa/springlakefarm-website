@@ -1,6 +1,7 @@
 const tasks = [
   {
-    href: "https://www.springlakefarm.org/#",
+    href: "https://webvault.bbt.com/as/paymentservices/start.aspx",
+    external: true,
     number: "01 / ASSESSMENTS",
     title: "Find payment information",
     text: "Visit the current site's Payments link.",
@@ -31,10 +32,11 @@ export default function QuickTasks() {
       aria-label="Common resident tasks"
       className="grid grid-cols-4 gap-[25px] border-b border-line py-[30px] mobile:grid-cols-2 mobile:gap-x-[18px] print:grid-cols-4!"
     >
-      {tasks.map(({ href, number, title, text }) => (
+      {tasks.map(({ href, external, number, title, text }) => (
         <a
           key={number}
           href={href}
+          {...(external && { target: "_blank", rel: "noopener" })}
           className="border-r border-line pr-[18px] no-underline last:border-0 hover:underline mobile:nth-2:border-0"
         >
           <span className="text-[12px] tracking-[2px] text-green">{number}</span>
