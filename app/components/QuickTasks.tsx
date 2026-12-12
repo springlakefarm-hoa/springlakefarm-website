@@ -1,25 +1,26 @@
+import Link from "next/link";
+
 const tasks = [
   {
-    href: "https://webvault.bbt.com/as/paymentservices/start.aspx",
-    external: true,
+    href: "/assessments",
     number: "01 / ASSESSMENTS",
-    title: "Find payment information",
-    text: "Visit the current site's Payments link.",
+    title: "Pay your assessment",
+    text: "Dues, due dates and how to pay online.",
   },
   {
-    href: "https://www.springlakefarm.org/documents",
+    href: "/documents",
     number: "02 / DOCUMENTS",
     title: "Get a form",
     text: "Covenants, requests, and reservations.",
   },
   {
-    href: "https://www.springlakefarm.org/architectural-control-committee",
+    href: "/architectural-control-committee",
     number: "03 / HOME PROJECTS",
     title: "Plan an exterior change",
-    text: "Find architectural review guidance.",
+    text: "What needs approval and how to apply.",
   },
   {
-    href: "mailto:board@springlakefarm.org",
+    href: "/contact",
     number: "04 / GET IN TOUCH",
     title: "Contact the board",
     text: "Questions, help, and volunteering.",
@@ -30,21 +31,22 @@ export default function QuickTasks() {
   return (
     <section
       aria-label="Common resident tasks"
-      className="grid grid-cols-4 gap-[25px] border-b border-line py-[30px] mobile:grid-cols-2 mobile:gap-x-[18px] print:grid-cols-4!"
+      className="grid grid-cols-4 gap-6.25 border-b border-line py-7.5 mobile:grid-cols-2 mobile:gap-x-4.5 print:grid-cols-4!"
     >
-      {tasks.map(({ href, external, number, title, text }) => (
-        <a
+      {tasks.map(({ href, number, title, text }) => (
+        <Link
           key={number}
           href={href}
-          {...(external && { target: "_blank", rel: "noopener" })}
-          className="border-r border-line pr-[18px] no-underline last:border-0 hover:underline mobile:nth-2:border-0"
+          className="border-r border-line pr-4.5 no-underline last:border-0 hover:underline mobile:nth-2:border-0"
         >
-          <span className="text-[12px] tracking-[2px] text-green">{number}</span>
-          <strong className="my-[7px] block text-[18px] mobile:text-[16px]">
+          <span className="text-[12px] tracking-[2px] text-green">
+            {number}
+          </span>
+          <strong className="my-1.75 block text-[18px] mobile:text-[16px]">
             {title}
           </strong>
           <span className="block text-[14px] text-muted">{text}</span>
-        </a>
+        </Link>
       ))}
     </section>
   );

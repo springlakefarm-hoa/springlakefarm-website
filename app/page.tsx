@@ -11,10 +11,10 @@ export default function Home() {
     <>
       <Hero />
 
-      <main className="mx-auto max-w-[1160px] px-8 mobile:px-[22px]">
+      <main className="mx-auto max-w-290 px-8 mobile:px-5.5">
         <QuickTasks />
 
-        <div className="grid grid-cols-[1.5fr_1fr] gap-[72px] py-[46px] mobile:grid-cols-1 mobile:gap-[30px] mobile:py-[34px] print:grid-cols-[1.5fr_1fr]!">
+        <div className="grid grid-cols-[1.5fr_1fr] gap-18 py-11.5 mobile:grid-cols-1 mobile:gap-7.5 mobile:py-8.5 print:grid-cols-[1.5fr_1fr]!">
           <News />
           <Resources />
         </div>
