@@ -1,11 +1,11 @@
 import Image from "next/image";
 
 const links = [
-  { href: "#resources", label: "Resident resources" },
-  { href: "#news", label: "HOA news" },
-  { href: "https://www.springlakefarm.org/about", label: "Our board" },
+  { href: "/resources", label: "Resident resources" },
+  { href: "/news", label: "HOA news" },
+  { href: "/about", label: "Our board" },
   {
-    href: "mailto:board@springlakefarm.org",
+    href: "/contact",
     label: "Contact",
     mobileLabel: "Contact the board",
   },

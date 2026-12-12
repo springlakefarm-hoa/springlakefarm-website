@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 import "./globals.css";
+import Head from "next/head";
 
 export const metadata: Metadata = {
-  title: "Spring Lake Farm — Redesign concept",
-  description: "A proposed resident-focused homepage for Spring Lake Farm HOA.",
-  robots: { index: false },
+  title: {
+    default: "Spring Lake Farm Homeowners Association",
+    template: "%s · Spring Lake Farm HOA",
+  },
+  description:
+    "Resident resources, forms, news and board contacts for Spring Lake Farm in Stafford, Virginia.",
+  robots: { index: false }, // keep until launch
 };
 
 export default function RootLayout({
@@ -14,7 +21,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
+        >
+          Skip to main content
+        </a>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

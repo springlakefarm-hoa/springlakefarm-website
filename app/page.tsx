@@ -9,7 +9,6 @@ import Signup from "./components/Signup";
 export default function Home() {
   return (
     <>
-      <Header />
       <Hero />
 
       <main className="mx-auto max-w-[1160px] px-8 mobile:px-[22px]">
@@ -22,8 +21,6 @@ export default function Home() {
 
         <Signup />
       </main>
-
-      <Footer />
     </>
   );
 }
