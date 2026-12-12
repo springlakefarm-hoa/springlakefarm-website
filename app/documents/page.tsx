@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "../components/PageHeader";
 import { documentUrl, supabase } from "@/lib/supabase";
+import { fileLabel } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Documents and forms",
@@ -127,15 +128,4 @@ export default async function DocumentsPage() {
       </main>
     </>
   );
-}
-
-/** "PDF, 1.2 MB" or "Word, 48 KB", so residents know what they're opening. */
-function fileLabel(type: string, bytes: number | null) {
-  const kind = type === "docx" ? "Word" : type.toUpperCase();
-  if (!bytes) return kind;
-  const size =
-    bytes >= 1_000_000
-      ? `${(bytes / 1_000_000).toFixed(1)} MB`
-      : `${Math.max(1, Math.round(bytes / 1000))} KB`;
-  return `${kind}, ${size}`;
 }

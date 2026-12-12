@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
+import { slug } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Resident resources",
@@ -111,8 +112,4 @@ export default function ResourcesPage() {
       </main>
     </>
   );
-}
-
-function slug(text: string) {
-  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
