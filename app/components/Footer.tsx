@@ -22,9 +22,13 @@ export default function Footer() {
             <a
               href="https://www.facebook.com/SpringLakeFarmHOA"
               rel="noopener"
+              target="_blank"
               className="inline-flex items-center gap-2"
             >
-              <FaFacebook aria-hidden="true" className="-my-0.5 size-6 shrink-0" />
+              <FaFacebook
+                aria-hidden="true"
+                className="-my-0.5 size-6 shrink-0"
+              />
               Follow us on Facebook
             </a>
           </nav>
