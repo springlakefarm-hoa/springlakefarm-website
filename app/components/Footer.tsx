@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaFacebook } from "react-icons/fa6";
 
 export default function Footer() {
   return (
@@ -18,6 +19,14 @@ export default function Footer() {
             </a>
             <Link href="/resources">Resident resources</Link>
             <Link href="/community">About the community</Link>
+            <a
+              href="https://www.facebook.com/SpringLakeFarmHOA"
+              rel="noopener"
+              className="inline-flex items-center gap-2"
+            >
+              <FaFacebook aria-hidden="true" className="-my-0.5 size-6 shrink-0" />
+              Follow us on Facebook
+            </a>
           </nav>
         </div>
       </div>
