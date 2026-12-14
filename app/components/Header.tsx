@@ -7,9 +7,10 @@ import { useRef } from "react";
 
 const links = [
   { href: "/resources", label: "Resident resources" },
+  { href: "/documents", label: "Documents & forms" },
   { href: "/news", label: "HOA news" },
   { href: "/about", label: "Our board" },
-  { href: "/contact", label: "Contact", mobileLabel: "Contact the board" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Header() {
@@ -28,6 +29,7 @@ export default function Header() {
       <div className="flex flex-col items-center justify-between gap-5.5 pt-6 pb-0 mobile:gap-0 mobile:py-4.5 print:gap-5.5! print:pt-6! print:pb-0!">
         <Link
           href="/"
+          aria-label="Spring Lake Farm Homeowners Association, home page"
           className="flex max-w-full shrink-0 flex-col items-center gap-1.5 text-center no-underline hover:underline"
         >
           {/* The words beside the logo already name the link, so the image itself is decorative. */}
@@ -47,7 +49,6 @@ export default function Header() {
             <small className="text-[11px] tracking-[2px] uppercase mobile:text-[10px]">
               Homeowners Association
             </small>
-            <span className="sr-only">, home page</span>
           </span>
         </Link>
 
@@ -80,7 +81,7 @@ export default function Header() {
           aria-label="Mobile navigation"
           className="flex flex-col border-b border-line py-2 text-[14px] font-semibold"
         >
-          {links.map(({ href, label, mobileLabel }) => (
+          {links.map(({ href, label }) => (
             <Link
               key={href}
               href={href}
@@ -88,7 +89,7 @@ export default function Header() {
               aria-current={isCurrent(href) ? "page" : undefined}
               className="block min-h-12 px-4 py-3 no-underline hover:bg-[#f0f5f3] hover:underline aria-[current=page]:text-green"
             >
-              {mobileLabel ?? label}
+              {label}
             </Link>
           ))}
         </nav>

@@ -14,22 +14,30 @@ export default function Footer() {
             Mail: PO Box 368, Stafford, VA 22463
           </div>
           <nav aria-label="Footer" className="flex flex-col gap-1">
-            <a href="mailto:board@springlakefarm.org">
+            <a
+              className="no-underline hover:underline"
+              href="mailto:board@springlakefarm.org"
+            >
               board@springlakefarm.org
             </a>
-            <Link href="/resources">Resident resources</Link>
-            <Link href="/community">About the community</Link>
+            <Link className="no-underline hover:underline" href="/resources">
+              Resident resources
+            </Link>
+            <Link className="no-underline hover:underline" href="/community">
+              About the community
+            </Link>
             <a
               href="https://www.facebook.com/SpringLakeFarmHOA"
               rel="noopener"
               target="_blank"
-              className="inline-flex items-center gap-2"
+              className="inline-flex items-center gap-2 no-underline hover:underline"
             >
               <FaFacebook
                 aria-hidden="true"
                 className="-my-0.5 size-6 shrink-0"
               />
               Follow us on Facebook
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </nav>
         </div>

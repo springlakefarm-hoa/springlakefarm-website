@@ -22,11 +22,18 @@
 
   a {
     color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
   a:hover {
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+
+  /* Links inside sentences and lists also get the brand green. */
+  :where(p, li, dd) > a:not(.no-underline) {
+    color: var(--color-green);
   }
 
   a:focus-visible,

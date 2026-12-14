@@ -1,52 +1,70 @@
 import Link from "next/link";
 
+/**
+ * The four things residents most often come to do, each with one short line.
+ * None of them repeats the main menu.
+ * Figures are from the old site; the board confirms them before launch.
+ */
 const tasks = [
   {
     href: "/assessments",
     number: "01 / ASSESSMENTS",
     title: "Pay your assessment",
-    text: "Dues, due dates and how to pay online.",
-  },
-  {
-    href: "/documents",
-    number: "02 / DOCUMENTS",
-    title: "Get a form",
-    text: "Covenants, requests, and reservations.",
+    text: "$220 a year, due July 31.",
   },
   {
     href: "/architectural-control-committee",
-    number: "03 / HOME PROJECTS",
+    number: "02 / HOME PROJECTS",
     title: "Plan an exterior change",
-    text: "What needs approval and how to apply.",
+    text: "Apply 30 days before work starts.",
   },
   {
-    href: "/contact",
-    number: "04 / GET IN TOUCH",
-    title: "Contact the board",
-    text: "Questions, help, and volunteering.",
+    href: "/documents#form-heading",
+    number: "03 / SELLING OR RENTING",
+    title: "Selling or renting?",
+    text: "Disclosure packet and lease forms.",
+  },
+  {
+    href: "/forms/pavilion",
+    number: "04 / LAKE PAVILION",
+    title: "Reserve the pavilion",
+    text: "Request a date for your event.",
   },
 ];
 
 export default function QuickTasks() {
   return (
     <section
-      aria-label="Common resident tasks"
+      aria-labelledby="tasks-heading"
       className="grid grid-cols-4 gap-6.25 border-b border-line py-7.5 mobile:grid-cols-2 mobile:gap-x-4.5 print:grid-cols-4!"
     >
+      <h2 id="tasks-heading" className="sr-only">
+        Common resident tasks
+      </h2>
+
       {tasks.map(({ href, number, title, text }) => (
-        <Link
+        // The whole card is clickable, but only the title names the link,
+        // so screen readers hear "Pay your assessment", not the whole card.
+        <article
           key={number}
-          href={href}
-          className="border-r border-line pr-4.5 no-underline last:border-0 hover:underline mobile:nth-2:border-0"
+          className="group relative border-r border-line pr-4.5 last:border-0 mobile:nth-2:border-0"
         >
-          <span className="text-[12px] tracking-[2px] text-green">
+          <span
+            aria-hidden="true"
+            className="text-[12px] tracking-[2px] text-green"
+          >
             {number}
           </span>
-          <strong className="my-1.75 block text-[18px] mobile:text-[16px]">
-            {title}
-          </strong>
-          <span className="block text-[14px] text-muted">{text}</span>
-        </Link>
+          <h3 className="my-1.75 text-[18px] mobile:text-[16px]">
+            <Link
+              href={href}
+              className="font-semibold no-underline group-hover:underline after:absolute after:inset-0"
+            >
+              {title}
+            </Link>
+          </h3>
+          <p className="m-0 text-[14px] text-muted">{text}</p>
+        </article>
       ))}
     </section>
   );
