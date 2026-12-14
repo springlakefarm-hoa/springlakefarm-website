@@ -12,8 +12,8 @@ import {
   NOTICE_DAYS,
   PROJECT_TYPES,
   virginiaDate,
-  type FieldErrors,
 } from "./config";
+import type { FieldErrors } from "../../components/FormFields";
 
 import { extension, safeFileName, formatDate } from "@/lib/utils";
 

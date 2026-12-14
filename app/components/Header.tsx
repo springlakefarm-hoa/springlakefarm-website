@@ -30,7 +30,7 @@ export default function Header() {
         <Link
           href="/"
           aria-label="Spring Lake Farm Homeowners Association, home page"
-          className="flex max-w-full shrink-0 flex-col items-center gap-1.5 text-center no-underline hover:underline"
+          className="flex max-w-full shrink-0 flex-col items-center gap-1.5 text-center no-underline"
         >
           {/* The words beside the logo already name the link, so the image itself is decorative. */}
           <Image

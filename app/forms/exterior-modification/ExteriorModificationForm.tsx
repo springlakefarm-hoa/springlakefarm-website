@@ -11,13 +11,19 @@ import {
   NOTICE_DAYS,
   PROJECT_TYPES,
   virginiaDate,
-  type FieldErrors,
 } from "./config";
-
-const input =
-  "block w-full rounded-sm border border-[#8a9aa3] bg-white px-3 py-2.5 text-[16px] aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#b42318]";
-const errorText = "mt-1.5 text-[14px] font-semibold text-[#b42318]";
-const hintText = "mt-0 mb-2 text-[14px] text-muted";
+import {
+  ErrorSummary,
+  FieldError,
+  Honeypot,
+  describedBy,
+  hintClass,
+  inputClass,
+  labelClass,
+  legendClass,
+  submitClass,
+  type FieldErrors,
+} from "../../components/FormFields";
 
 /** Labels for the error summary, in the order fields appear on the page. */
 const FIELD_LABELS: Record<string, string> = {
@@ -37,17 +43,6 @@ const FIELD_LABELS: Record<string, string> = {
   ),
   signature_name: "Signature",
 };
-
-/** The error message under a field, linked to it by id for screen readers. */
-function FieldError({ name, message }: { name: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={`${name}-error`} className={errorText}>
-      <span className="sr-only">Error: </span>
-      {message}
-    </p>
-  );
-}
 
 export default function ExteriorModificationForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -141,17 +136,8 @@ export default function ExteriorModificationForm() {
     return { ok: true, paths };
   }
 
-  /** Props that connect a field to its hint and error message. */
-  function described(name: string, hint = false) {
-    const ids = [
-      hint && `${name}-hint`,
-      errors[name] && `${name}-error`,
-    ].filter(Boolean);
-    return {
-      "aria-invalid": errors[name] ? true : undefined,
-      "aria-describedby": ids.length ? ids.join(" ") : undefined,
-    };
-  }
+  const described = (name: string, hint = false) =>
+    describedBy(errors, name, hint);
 
   if (reference) {
     return (
@@ -174,76 +160,45 @@ export default function ExteriorModificationForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="max-w-180">
+    <form onSubmit={handleSubmit} noValidate>
       {hasErrors && (
-        <div
+        <ErrorSummary
           ref={summaryRef}
-          tabIndex={-1}
-          role="alert"
-          className="mb-8 rounded-sm border-2 border-[#b42318] p-6 outline-none"
-        >
-          <h2 className="mb-3 font-sans text-[20px] font-semibold">
-            {message ? "Your request wasn't sent" : "Please fix the following"}
-          </h2>
-          {message && <p>{message}</p>}
-          <ul className="mb-0 pl-6">
-            {Object.keys(FIELD_LABELS)
-              .filter((name) => errors[name])
-              .map((name) => (
-                <li key={name}>
-                  <a href={`#${name}`}>
-                    {FIELD_LABELS[name]}: {errors[name]}
-                  </a>
-                </li>
-              ))}
-          </ul>
-        </div>
+          errors={errors}
+          labels={FIELD_LABELS}
+          message={message}
+          failedHeading="Your request wasn't sent"
+        />
       )}
 
-      {/* Hidden from people; catches spam bots that fill in every field. */}
-      <div aria-hidden="true" className="absolute -left-[9999px]">
-        <label htmlFor="website">Leave this empty</label>
-        <input
-          id="website"
-          name="website"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </div>
+      <Honeypot />
 
       <fieldset className="mb-10 border-0 p-0">
-        <legend className="mb-4 font-serif text-[26px]">About you</legend>
+        <legend className={legendClass}>About you</legend>
 
         <div className="mb-5">
-          <label
-            htmlFor="applicant_name"
-            className="mb-1.5 block font-semibold"
-          >
+          <label htmlFor="applicant_name" className={labelClass}>
             Your name
           </label>
           <input
             id="applicant_name"
             name="applicant_name"
             autoComplete="name"
-            className={input}
+            className={inputClass}
             {...described("applicant_name")}
           />
           <FieldError name="applicant_name" message={errors.applicant_name} />
         </div>
 
         <div className="mb-5">
-          <label
-            htmlFor="property_address"
-            className="mb-1.5 block font-semibold"
-          >
+          <label htmlFor="property_address" className={labelClass}>
             Address of the property
           </label>
           <input
             id="property_address"
             name="property_address"
             autoComplete="street-address"
-            className={input}
+            className={inputClass}
             {...described("property_address")}
           />
           <FieldError
@@ -253,10 +208,10 @@ export default function ExteriorModificationForm() {
         </div>
 
         <div className="mb-5">
-          <label htmlFor="email" className="mb-1.5 block font-semibold">
+          <label htmlFor="email" className={labelClass}>
             Email
           </label>
-          <p id="email-hint" className={hintText}>
+          <p id="email-hint" className={hintClass}>
             The committee will send its decision here.
           </p>
           <input
@@ -264,7 +219,7 @@ export default function ExteriorModificationForm() {
             name="email"
             type="email"
             autoComplete="email"
-            className={input}
+            className={inputClass}
             {...described("email", true)}
           />
           <FieldError name="email" message={errors.email} />
@@ -272,7 +227,7 @@ export default function ExteriorModificationForm() {
 
         <div className="grid grid-cols-2 gap-5 mobile:grid-cols-1">
           <div>
-            <label htmlFor="phone" className="mb-1.5 block font-semibold">
+            <label htmlFor="phone" className={labelClass}>
               Phone
             </label>
             <input
@@ -280,16 +235,13 @@ export default function ExteriorModificationForm() {
               name="phone"
               type="tel"
               autoComplete="tel"
-              className={input}
+              className={inputClass}
               {...described("phone")}
             />
             <FieldError name="phone" message={errors.phone} />
           </div>
           <div>
-            <label
-              htmlFor="alternate_phone"
-              className="mb-1.5 block font-semibold"
-            >
+            <label htmlFor="alternate_phone" className={labelClass}>
               Other phone{" "}
               <span className="font-normal text-muted">(optional)</span>
             </label>
@@ -297,14 +249,14 @@ export default function ExteriorModificationForm() {
               id="alternate_phone"
               name="alternate_phone"
               type="tel"
-              className={input}
+              className={inputClass}
             />
           </div>
         </div>
       </fieldset>
 
       <fieldset className="mb-10 border-0 p-0">
-        <legend className="mb-4 font-serif text-[26px]">Your project</legend>
+        <legend className={legendClass}>Your project</legend>
 
         <fieldset
           id="is_resubmission"
@@ -340,19 +292,16 @@ export default function ExteriorModificationForm() {
 
         {resubmission && (
           <div className="mb-5">
-            <label
-              htmlFor="previous_request"
-              className="mb-1.5 block font-semibold"
-            >
+            <label htmlFor="previous_request" className={labelClass}>
               Earlier request number or date
             </label>
-            <p id="previous_request-hint" className={hintText}>
+            <p id="previous_request-hint" className={hintClass}>
               For example, ACC-12, or roughly when you sent it.
             </p>
             <input
               id="previous_request"
               name="previous_request"
-              className={input}
+              className={inputClass}
               {...described("previous_request", true)}
             />
             <FieldError
@@ -368,7 +317,7 @@ export default function ExteriorModificationForm() {
           {...described("project_types", true)}
         >
           <legend className="mb-1.5 font-semibold">Type of project</legend>
-          <p id="project_types-hint" className={hintText}>
+          <p id="project_types-hint" className={hintClass}>
             Choose all that apply.
           </p>
           <div className="grid grid-cols-2 gap-x-5 gap-y-2 mobile:grid-cols-1">
@@ -388,17 +337,17 @@ export default function ExteriorModificationForm() {
         </fieldset>
 
         <div className="mb-5">
-          <label htmlFor="description" className="mb-1.5 block font-semibold">
+          <label htmlFor="description" className={labelClass}>
             Describe the project
           </label>
-          <p id="description-hint" className={hintText}>
+          <p id="description-hint" className={hintClass}>
             What you&apos;re changing, materials, colors, and where on your lot.
           </p>
           <textarea
             id="description"
             name="description"
             rows={6}
-            className={input}
+            className={inputClass}
             {...described("description", true)}
           />
           <FieldError name="description" message={errors.description} />
@@ -408,7 +357,7 @@ export default function ExteriorModificationForm() {
           <legend className="mb-1.5 font-semibold">
             When will the work happen?
           </legend>
-          <p id="dates-hint" className={hintText}>
+          <p id="dates-hint" className={hintClass}>
             Start at least {NOTICE_DAYS} days from today, except storm repairs.
           </p>
           <div className="grid grid-cols-2 gap-5 mobile:grid-cols-1">
@@ -421,7 +370,7 @@ export default function ExteriorModificationForm() {
                 name="estimated_start"
                 type="date"
                 min={virginiaDate()}
-                className={input}
+                className={inputClass}
                 aria-invalid={errors.estimated_start ? true : undefined}
                 aria-describedby={
                   errors.estimated_start
@@ -444,7 +393,7 @@ export default function ExteriorModificationForm() {
                 name="estimated_completion"
                 type="date"
                 min={earliestStart}
-                className={input}
+                className={inputClass}
                 {...described("estimated_completion")}
               />
               <FieldError
@@ -457,13 +406,11 @@ export default function ExteriorModificationForm() {
       </fieldset>
 
       <fieldset className="mb-10 border-0 p-0">
-        <legend className="mb-4 font-serif text-[26px]">
-          Drawings, photos and permits
-        </legend>
-        <label htmlFor="attachments" className="mb-1.5 block font-semibold">
+        <legend className={legendClass}>Drawings, photos and permits</legend>
+        <label htmlFor="attachments" className={labelClass}>
           Attach files
         </label>
-        <p id="attachments-hint" className={hintText}>
+        <p id="attachments-hint" className={hintClass}>
           Required for fences, decks, sheds and additions: a drawing, survey or
           plat showing where it goes. Include your Stafford County building
           permit if the county requires one. Up to {MAX_FILES} files, JPG, PNG,
@@ -488,9 +435,7 @@ export default function ExteriorModificationForm() {
       </fieldset>
 
       <fieldset className="mb-10 border-0 p-0">
-        <legend className="mb-4 font-serif text-[26px]">
-          Agreement and signature
-        </legend>
+        <legend className={legendClass}>Agreement and signature</legend>
 
         {AGREEMENTS.map(({ name, text }) => (
           <div key={name} className="mb-4">
@@ -509,31 +454,24 @@ export default function ExteriorModificationForm() {
         ))}
 
         <div className="mt-6">
-          <label
-            htmlFor="signature_name"
-            className="mb-1.5 block font-semibold"
-          >
+          <label htmlFor="signature_name" className={labelClass}>
             Type your full name to sign
           </label>
-          <p id="signature_name-hint" className={hintText}>
+          <p id="signature_name-hint" className={hintClass}>
             This counts as your signature, dated today.
           </p>
           <input
             id="signature_name"
             name="signature_name"
             autoComplete="name"
-            className={input}
+            className={inputClass}
             {...described("signature_name", true)}
           />
           <FieldError name="signature_name" message={errors.signature_name} />
         </div>
       </fieldset>
 
-      <button
-        type="submit"
-        aria-disabled={pending}
-        className="rounded-sm bg-green px-6 py-3 text-[16px] font-semibold text-white hover:underline aria-disabled:opacity-70"
-      >
+      <button type="submit" aria-disabled={pending} className={submitClass}>
         {pending ? "Sending your request…" : "Submit request"}
       </button>
       <p aria-live="polite" className="sr-only">

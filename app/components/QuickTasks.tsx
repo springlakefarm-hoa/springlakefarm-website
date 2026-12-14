@@ -36,7 +36,7 @@ export default function QuickTasks() {
   return (
     <section
       aria-labelledby="tasks-heading"
-      className="grid grid-cols-4 gap-6.25 border-b border-line py-7.5 mobile:grid-cols-2 mobile:gap-x-4.5 print:grid-cols-4!"
+      className="grid grid-cols-4 gap-6.25 border-b border-line py-7.5 mobile:grid-cols-1 mobile:gap-0 mobile:py-2 print:grid-cols-4!"
     >
       <h2 id="tasks-heading" className="sr-only">
         Common resident tasks
@@ -47,7 +47,7 @@ export default function QuickTasks() {
         // so screen readers hear "Pay your assessment", not the whole card.
         <article
           key={number}
-          className="group relative border-r border-line pr-4.5 last:border-0 mobile:nth-2:border-0"
+          className="group relative border-r border-line pr-4.5 last-of-type:border-r-0 mobile:border-r-0 mobile:border-b mobile:py-4 mobile:pr-0 mobile:last-of-type:border-b-0"
         >
           <span
             aria-hidden="true"
