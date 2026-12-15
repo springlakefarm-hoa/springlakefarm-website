@@ -102,9 +102,13 @@ export default function FaqPage() {
 
       <div className={pageBody}>
         <Prose>
+          {/* Answers slide open where the browser supports animating ::details-content; elsewhere they open instantly. */}
           <div className="border-t border-line">
             {faqs.map(({ q, a }) => (
-              <details key={q} className="group border-b border-line">
+              <details
+                key={q}
+                className="group border-b border-line [interpolate-size:allow-keywords] details-content:h-0 details-content:overflow-hidden open:details-content:h-auto motion-safe:details-content:transition-[height,content-visibility] motion-safe:details-content:duration-300 motion-safe:details-content:[transition-behavior:allow-discrete]"
+              >
                 <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[18px] font-semibold after:text-[24px] after:leading-none after:font-normal after:text-green after:content-['+'] group-open:after:content-['−'] [&::-webkit-details-marker]:hidden">
                   {q}
                 </summary>

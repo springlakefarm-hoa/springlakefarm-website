@@ -45,9 +45,11 @@ export default function QuickTasks() {
       {tasks.map(({ href, number, title, text }) => (
         // The whole card is clickable, but only the title names the link,
         // so screen readers hear "Pay your assessment", not the whole card.
+        // On hover or keyboard focus, a green line slides in above the card
+        // and the arrow nudges right.
         <article
           key={number}
-          className="group relative border-r border-line pr-4.5 last-of-type:border-r-0 mobile:border-r-0 mobile:border-b mobile:py-4 mobile:pr-0 mobile:last-of-type:border-b-0"
+          className="group relative border-r border-line pr-4.5 last-of-type:border-r-0 before:pointer-events-none before:absolute before:-top-3 before:right-4.5 before:left-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-green focus-within:before:scale-x-100 hover:before:scale-x-100 motion-safe:before:transition-transform mobile:border-r-0 mobile:border-b mobile:py-4 mobile:pr-0 mobile:last-of-type:border-b-0 mobile:before:top-1 mobile:before:right-0"
         >
           <span
             aria-hidden="true"
@@ -62,6 +64,12 @@ export default function QuickTasks() {
             >
               {title}
             </Link>
+            <span
+              aria-hidden="true"
+              className="ml-1.5 inline-block text-green group-focus-within:translate-x-1 group-hover:translate-x-1 motion-safe:transition-transform"
+            >
+              →
+            </span>
           </h3>
           <p className="m-0 text-[14px] text-muted">{text}</p>
         </article>

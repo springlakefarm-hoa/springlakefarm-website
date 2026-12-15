@@ -23,6 +23,16 @@
 
   --font-sans: system-ui, sans-serif;
   --font-serif: Georgia, serif;
+
+  /* Homepage hero eases in once on load (used with motion-safe:). */
+  --animate-rise: rise 600ms ease-out both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
 }
 
 @layer base {

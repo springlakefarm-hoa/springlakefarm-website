@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import Contours from "./Contours";
 import { eyebrowClass } from "./styles";
 
 /**
@@ -11,9 +12,12 @@ const notice: { label: string; href: string } | null = null;
 
 export default function Hero() {
   return (
-    <section className="bg-ink py-12 text-white mobile:py-7.5">
-      <div className="mx-auto grid max-w-290 grid-cols-[1.3fr_1fr] items-center gap-15 px-8 mobile:grid-cols-1 mobile:gap-6.25 mobile:px-5.5 print:grid-cols-[1.3fr_1fr]!">
-        <div>
+    <section className="relative overflow-hidden bg-ink py-12 text-white mobile:py-7.5">
+      <Contours className="text-on-ink-accent opacity-20" />
+      {/* relative keeps the content above the contour lines. */}
+      <div className="relative mx-auto grid max-w-290 grid-cols-[1.3fr_1fr] items-center gap-15 px-8 mobile:grid-cols-1 mobile:gap-6.25 mobile:px-5.5 print:grid-cols-[1.3fr_1fr]!">
+        {/* Text, then the photo, ease in once on load (skipped with reduced motion). */}
+        <div className="motion-safe:animate-rise">
           <div className={eyebrowClass}>Stafford County, Virginia</div>
 
           <h1>
@@ -38,7 +42,7 @@ export default function Hero() {
           )}
         </div>
 
-        <div>
+        <div className="motion-safe:animate-rise motion-safe:[animation-delay:150ms]">
           {/* Placeholder until the board supplies a high-resolution photo. */}
           <Image
             className="h-60 w-full rounded-[3px] object-cover mobile:h-47.5"
