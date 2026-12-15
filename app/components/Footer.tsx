@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { FaFacebook } from "react-icons/fa6";
+import { container } from "./styles";
 
 export default function Footer() {
   return (
     <footer className="border-t border-line py-7.5 text-[13px] text-muted">
-      <div className="mx-auto max-w-290 px-8 mobile:px-5.5">
+      <div className={container}>
         <div className="flex justify-between gap-7.5 mobile:flex-col mobile:items-start print:flex-row! print:items-center!">
           <div>
             <strong className="text-ink">Spring Lake Farm HOA</strong>

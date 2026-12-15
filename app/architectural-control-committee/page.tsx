@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import Prose from "../components/Prose";
 import { documentUrl } from "@/lib/supabase";
+import { pageBody, primaryButton } from "../components/styles";
 
 export const metadata: Metadata = {
   title: "Architectural review",
@@ -19,7 +20,7 @@ export default function ArchitecturalReviewPage() {
         intro="Planning an exterior change? Get written approval from the Architectural Control Committee (ACC) before any work starts."
       />
 
-      <div className="mx-auto max-w-290 px-8 py-11.5 mobile:px-5.5 mobile:py-8.5">
+      <div className={pageBody}>
         <Prose>
           <h2>What needs approval</h2>
           <p>Any change to the outside of your home or lot, including:</p>
@@ -52,10 +53,7 @@ export default function ArchitecturalReviewPage() {
             </li>
           </ol>
           <p>
-            <Link
-              href="/forms/exterior-modification"
-              className="inline-block rounded-sm bg-green px-5 py-2.75 text-[14px] font-semibold text-white no-underline hover:underline"
-            >
+            <Link href="/forms/exterior-modification" className={primaryButton}>
               Start an Exterior Modification Request
             </Link>
           </p>

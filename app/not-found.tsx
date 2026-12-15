@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "./components/PageHeader";
+import { pageBody } from "./components/styles";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -23,7 +24,7 @@ export default function NotFound() {
         intro="It may have moved when the HOA website was redesigned, or the address may be mistyped."
       />
 
-      <div className="mx-auto max-w-290 px-8 py-11.5 mobile:px-5.5 mobile:py-8.5">
+      <div className={pageBody}>
         <div className="max-w-180">
           <h2>Try one of these instead</h2>
           <ul className="m-0 list-none border-t border-line p-0">

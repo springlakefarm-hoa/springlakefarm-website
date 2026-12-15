@@ -18,6 +18,8 @@ import { TOPICS } from "./topics";
 const LABELS = {
   name: "Your name",
   email: "Email",
+  phone: "Phone",
+  property_address: "Your address",
   topic: "What it's about",
   message: "Message",
 };
@@ -65,7 +67,7 @@ export default function ContactForm() {
 
   if (sent) {
     return (
-      <div className="rounded-sm border-2 border-green bg-[#f0f5f3] p-7.5">
+      <div className="rounded-sm border-2 border-green bg-tint p-7.5">
         <h2 ref={successRef} tabIndex={-1} className="mb-3 outline-none">
           Thanks, your message was sent
         </h2>
@@ -132,7 +134,9 @@ export default function ContactForm() {
             type="tel"
             autoComplete="tel"
             className={inputClass}
+            {...field("phone")}
           />
+          <FieldError name="phone" message={errors.phone} />
         </div>
         <div>
           <label htmlFor="property_address" className={labelClass}>
@@ -144,6 +148,11 @@ export default function ContactForm() {
             name="property_address"
             autoComplete="street-address"
             className={inputClass}
+            {...field("property_address")}
+          />
+          <FieldError
+            name="property_address"
+            message={errors.property_address}
           />
         </div>
       </div>

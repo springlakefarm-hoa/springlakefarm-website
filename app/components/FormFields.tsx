@@ -1,7 +1,7 @@
 /** Shared pieces for the site's forms, so every form looks and behaves the same. */
 
 export const inputClass =
-  "block w-full rounded-sm border border-[#8a9aa3] bg-white px-3 py-2.5 text-[16px] aria-[invalid=true]:border-2 aria-[invalid=true]:border-[#b42318]";
+  "block w-full rounded-sm border border-field bg-white px-3 py-2.5 text-[16px] aria-[invalid=true]:border-2 aria-[invalid=true]:border-error";
 export const labelClass = "mb-1.5 block font-semibold";
 export const hintClass = "mt-0 mb-2 text-[14px] text-muted";
 export const legendClass = "mb-4 font-serif text-[26px]";
@@ -22,7 +22,7 @@ export function FieldError({
   return (
     <p
       id={`${name}-error`}
-      className="mt-1.5 text-[14px] font-semibold text-[#b42318]"
+      className="mt-1.5 text-[14px] font-semibold text-error"
     >
       <span className="sr-only">Error: </span>
       {message}
@@ -61,7 +61,7 @@ export function ErrorSummary({
       ref={ref}
       tabIndex={-1}
       role="alert"
-      className="mb-8 rounded-sm border-2 border-[#b42318] p-6 outline-none"
+      className="mb-8 rounded-sm border-2 border-error p-6 outline-none"
     >
       <h2 className="mb-3 font-sans text-[20px] font-semibold">
         {message ? failedHeading : "Please fix the following"}

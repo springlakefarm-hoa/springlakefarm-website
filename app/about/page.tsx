@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
+import {
+  panel,
+  panelHeading,
+  primaryButton,
+  sideHeading,
+  withSidePanel,
+} from "../components/styles";
 
 export const metadata: Metadata = {
   title: "Our board",
@@ -37,7 +44,7 @@ export default function BoardPage() {
         intro="Spring Lake Farm is run by volunteers who live here too. Officers are elected at each Annual Meeting for a one-year term."
       />
 
-      <div className="mx-auto grid max-w-290 grid-cols-[1.5fr_1fr] gap-18 px-8 py-11.5 mobile:grid-cols-1 mobile:gap-8 mobile:px-5.5 mobile:py-8.5">
+      <div className={withSidePanel}>
         <div>
           <section aria-labelledby="officers-heading" className="mb-11.5">
             <h2 id="officers-heading">Board of Directors</h2>
@@ -71,33 +78,21 @@ export default function BoardPage() {
           aria-label="Contacting and joining the board"
           className="flex flex-col gap-6"
         >
-          <section
-            aria-labelledby="involved-heading"
-            className="rounded-sm bg-[#f0f5f3] p-6"
-          >
-            <h2
-              id="involved-heading"
-              className="mb-2 font-sans text-[20px] font-semibold"
-            >
+          <section aria-labelledby="involved-heading" className={panel}>
+            <h2 id="involved-heading" className={panelHeading}>
               Get involved
             </h2>
             <p>
               The board is always looking for neighbors to help, on the board, a
               committee, or with social events.
             </p>
-            <a
-              href="mailto:board@springlakefarm.org"
-              className="inline-block rounded-sm bg-green px-5 py-2.75 text-[14px] font-semibold text-white no-underline hover:underline"
-            >
+            <a href="mailto:board@springlakefarm.org" className={primaryButton}>
               Email the board
             </a>
           </section>
 
           <section aria-labelledby="records-heading" className="text-[14px]">
-            <h2
-              id="records-heading"
-              className="mb-2 font-sans text-[18px] font-semibold"
-            >
+            <h2 id="records-heading" className={sideHeading}>
               Meeting records
             </h2>
             <p className="mb-0">
@@ -107,10 +102,7 @@ export default function BoardPage() {
           </section>
 
           <section aria-labelledby="mail-heading" className="text-[14px]">
-            <h2
-              id="mail-heading"
-              className="mb-2 font-sans text-[18px] font-semibold"
-            >
+            <h2 id="mail-heading" className={sideHeading}>
               Mailing address
             </h2>
             <address className="not-italic">

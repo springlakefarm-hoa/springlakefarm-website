@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { primaryButton } from "./styles";
 
 export default function Signup() {
   return (
     <section
       aria-labelledby="signup-heading"
-      className="mb-11.25 flex items-center justify-between gap-7.5 bg-[#eaf0f4] p-7.5 mobile:flex-col mobile:items-start mobile:gap-5 mobile:p-6 print:flex-row! print:items-center!"
+      className="mb-11.25 flex items-center justify-between gap-7.5 bg-mist p-7.5 mobile:flex-col mobile:items-start mobile:gap-5 mobile:p-6 print:flex-row! print:items-center!"
     >
       <div>
         <h2 id="signup-heading" className="mb-2 text-[26px]">
@@ -14,10 +15,7 @@ export default function Signup() {
           Get HOA news, meeting notices and reminders by email.
         </p>
       </div>
-      <Link
-        className="inline-block rounded-sm bg-green px-5 py-2.75 text-[14px] font-semibold text-white no-underline hover:underline"
-        href="/email-sign-up"
-      >
+      <Link className={primaryButton} href="/email-sign-up">
         Sign up for email
       </Link>
     </section>

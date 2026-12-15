@@ -4,6 +4,11 @@ import DocumentList from "../components/DocumentList";
 import LoadError from "../components/LoadError";
 import PageHeader from "../components/PageHeader";
 import { getDocuments } from "@/lib/documents";
+import {
+  panelHeading,
+  primaryButton,
+  withSidePanel,
+} from "../components/styles";
 
 export const metadata: Metadata = {
   title: "HOA news",
@@ -32,7 +37,7 @@ export default async function NewsPage() {
         intro="Newsletters, annual meeting minutes and letters from the board, newest first."
       />
 
-      <div className="mx-auto grid max-w-290 grid-cols-[1.5fr_1fr] gap-18 px-8 py-11.5 mobile:grid-cols-1 mobile:gap-8 mobile:px-5.5 mobile:py-8.5">
+      <div className={withSidePanel}>
         <div>
           {error ? (
             <LoadError what="News" />
@@ -49,20 +54,14 @@ export default async function NewsPage() {
         </div>
 
         <aside aria-labelledby="news-email-heading">
-          <div className="rounded-sm bg-[#eaf0f4] p-6">
-            <h2
-              id="news-email-heading"
-              className="mb-2 font-sans text-[20px] font-semibold"
-            >
+          <div className="rounded-sm bg-mist p-6">
+            <h2 id="news-email-heading" className={panelHeading}>
               Get news by email
             </h2>
             <p>
               Meeting notices, reminders and the newsletter, sent to your inbox.
             </p>
-            <Link
-              href="/email-sign-up"
-              className="inline-block rounded-sm bg-green px-5 py-2.75 text-[14px] font-semibold text-white no-underline hover:underline"
-            >
+            <Link href="/email-sign-up" className={primaryButton}>
               Sign up for email
             </Link>
           </div>

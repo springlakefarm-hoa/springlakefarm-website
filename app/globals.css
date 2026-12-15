@@ -9,6 +9,18 @@
   --color-line: #d9e2e5;
   --color-muted: #556975;
 
+  /* Pale green panels and their dividers. */
+  --color-tint: #f0f5f3;
+  --color-tint-line: #cbdad2;
+  /* Pale blue for email sign-up and notes. */
+  --color-mist: #eaf0f4;
+  /* Form field borders and errors. */
+  --color-field: #8a9aa3;
+  --color-error: #b42318;
+  /* Text on the dark ink banners. */
+  --color-on-ink: #d0dee4;
+  --color-on-ink-accent: #b9d7cb;
+
   --font-sans: system-ui, sans-serif;
   --font-serif: Georgia, serif;
 }

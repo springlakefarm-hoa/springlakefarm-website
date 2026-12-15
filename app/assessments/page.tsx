@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import Prose from "../components/Prose";
+import { pageBody, primaryButton } from "../components/styles";
 
 export const metadata: Metadata = {
-  title: "Assessments",
+  title: "Annual assessment",
   description:
     "Spring Lake Farm HOA annual assessment: $220 a year, due July 31. How to pay, late fees and what your dues cover.",
 };
@@ -20,7 +21,7 @@ export default function AssessmentsPage() {
         intro="$220 a year, due July 31. Kept low because the board and its committees are all volunteers."
       />
 
-      <div className="mx-auto max-w-290 px-8 py-11.5 mobile:px-5.5 mobile:py-8.5">
+      <div className={pageBody}>
         <Prose>
           <h2>Pay online</h2>
           <p>
@@ -28,12 +29,9 @@ export default function AssessmentsPage() {
             can make a one-time payment or set up automatic payments each year.
           </p>
           <p>
-            <a
-              href={PAYMENT_URL}
-              target="_blank"
-              className="inline-block rounded-sm bg-green px-5 py-2.75 text-[14px] font-semibold text-white no-underline hover:underline"
-            >
+            <a href={PAYMENT_URL} target="_blank" className={primaryButton}>
               Pay your assessment on Truist
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
 

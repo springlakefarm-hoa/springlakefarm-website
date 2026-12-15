@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { container } from "./styles";
 
 const links = [
   { href: "/resources", label: "Resident resources" },
@@ -25,7 +26,7 @@ export default function Header() {
   const closeMenu = () => menuRef.current?.removeAttribute("open");
 
   return (
-    <header className="mx-auto max-w-290 px-8 mobile:px-5.5">
+    <header className={container}>
       <div className="flex flex-col items-center justify-between gap-5.5 pt-6 pb-0 mobile:gap-0 mobile:py-4.5 print:gap-5.5! print:pt-6! print:pb-0!">
         <Link
           href="/"
@@ -61,7 +62,7 @@ export default function Header() {
               key={href}
               href={href}
               aria-current={isCurrent(href) ? "page" : undefined}
-              className="rounded-sm px-5 py-2.5 no-underline hover:bg-[#f0f5f3] aria-[current=page]:bg-[#f0f5f3] aria-[current=page]:text-green"
+              className="rounded-sm px-5 py-2.5 no-underline hover:bg-tint aria-[current=page]:bg-tint aria-[current=page]:text-green"
             >
               {label}
             </Link>
@@ -87,7 +88,7 @@ export default function Header() {
               href={href}
               onClick={closeMenu}
               aria-current={isCurrent(href) ? "page" : undefined}
-              className="block min-h-12 px-4 py-3 no-underline hover:bg-[#f0f5f3] hover:underline aria-[current=page]:text-green"
+              className="block min-h-12 px-4 py-3 no-underline hover:bg-tint hover:underline aria-[current=page]:text-green"
             >
               {label}
             </Link>

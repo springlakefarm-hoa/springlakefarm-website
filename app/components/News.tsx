@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { DocumentRow } from "@/lib/documents";
 import { fileLabel } from "@/lib/format";
 import { documentUrl, supabase } from "@/lib/supabase";
 
@@ -6,16 +7,6 @@ const KIND: Record<string, string> = {
   newsletter: "Newsletter",
   minutes: "Meeting minutes",
   letter: "Letter from the board",
-};
-
-type NewsRow = {
-  id: string;
-  title: string;
-  description: string | null;
-  category: string;
-  file_path: string;
-  file_type: string;
-  file_size_bytes: number | null;
 };
 
 /** The three newest dated items, each linking straight to its file. */
@@ -29,7 +20,7 @@ export default async function News() {
     .order("sort_order")
     .limit(3);
 
-  const items = (data ?? []) as NewsRow[];
+  const items = (data ?? []) as DocumentRow[];
 
   return (
     <section aria-labelledby="news-heading">

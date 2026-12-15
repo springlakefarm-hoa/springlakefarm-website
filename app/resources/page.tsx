@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import { slug } from "@/lib/utils";
+import { pageBody } from "../components/styles";
 
 export const metadata: Metadata = {
   title: "Resident resources",
@@ -22,7 +23,7 @@ const groups: { heading: string; items: Resource[] }[] = [
       },
       {
         href: "/documents",
-        label: "Documents and forms",
+        label: "Documents & forms",
         text: "Covenants, by-laws, and every resident form in one place.",
       },
       {
@@ -76,17 +77,14 @@ const groups: { heading: string; items: Resource[] }[] = [
 
 export default function ResourcesPage() {
   return (
-    <>
+    <main id="main">
       <PageHeader
         eyebrow="Resident resources"
         title="Everything you need, in one place"
         intro="Forms, payments, guidelines and neighborhood information for Spring Lake Farm residents."
       />
 
-      <main
-        id="main"
-        className="mx-auto max-w-290 px-8 py-11.5 mobile:px-5.5 mobile:py-8.5"
-      >
+      <div className={pageBody}>
         {groups.map(({ heading, items }) => (
           <section
             key={heading}
@@ -109,7 +107,7 @@ export default function ResourcesPage() {
             </ul>
           </section>
         ))}
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

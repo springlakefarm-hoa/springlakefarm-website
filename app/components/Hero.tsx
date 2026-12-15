@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { eyebrowClass } from "./styles";
 
 /**
  * One time-sensitive notice the board wants every visitor to see, such as the
@@ -13,18 +14,16 @@ export default function Hero() {
     <section className="bg-ink py-12 text-white mobile:py-7.5">
       <div className="mx-auto grid max-w-290 grid-cols-[1.3fr_1fr] items-center gap-15 px-8 mobile:grid-cols-1 mobile:gap-6.25 mobile:px-5.5 print:grid-cols-[1.3fr_1fr]!">
         <div>
-          <div className="text-[12px] font-[650] tracking-[2px] text-[#b9d7cb] uppercase">
-            Stafford County, Virginia
-          </div>
+          <div className={eyebrowClass}>Stafford County, Virginia</div>
 
           <h1>
             Close to everything.{" "}
-            <span className="mb-5 block max-w-125 text-[#d0dee4]">
+            <span className="mb-5 block max-w-125 text-on-ink">
               A place to get away from it all.
             </span>
           </h1>
 
-          <p className="max-w-125 text-[#d0dee4]">
+          <p className="max-w-125 text-on-ink">
             Your starting point for HOA information, neighborhood updates, and
             the resources you need.
           </p>

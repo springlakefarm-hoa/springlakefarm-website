@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import ContactForm from "./ContactForm";
+import { panelHeading, sideHeading, withSidePanel } from "../components/styles";
 
 export const metadata: Metadata = {
   title: "Contact the board",
@@ -17,7 +18,7 @@ export default function ContactPage() {
         intro="Questions, concerns or ideas for the neighborhood. A board member will reply by email."
       />
 
-      <div className="mx-auto grid max-w-290 grid-cols-[1.5fr_1fr] gap-18 px-8 py-11.5 mobile:grid-cols-1 mobile:gap-8 mobile:px-5.5 mobile:py-8.5">
+      <div className={withSidePanel}>
         {/* Listed first so phones and screen readers reach the emergency note before the form. */}
 
         <aside
@@ -26,12 +27,9 @@ export default function ContactPage() {
         >
           <section
             aria-labelledby="urgent-heading"
-            className="rounded-sm border-2 border-[#b42318] p-6"
+            className="rounded-sm border-2 border-error p-6"
           >
-            <h2
-              id="urgent-heading"
-              className="mb-2 font-sans text-[20px] font-semibold"
-            >
+            <h2 id="urgent-heading" className={panelHeading}>
               Something urgent?
             </h2>
             <p className="mb-2">
@@ -46,10 +44,7 @@ export default function ContactPage() {
           </section>
 
           <section aria-labelledby="other-heading" className="text-[14px]">
-            <h2
-              id="other-heading"
-              className="mb-2 font-sans text-[18px] font-semibold"
-            >
+            <h2 id="other-heading" className={sideHeading}>
               Other ways to reach us
             </h2>
             <p className="mb-2">

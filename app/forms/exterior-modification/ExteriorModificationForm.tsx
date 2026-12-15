@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import { extension } from "@/lib/utils";
 import { prepareUploads, submitRequest } from "./actions";
 import {
   AGREEMENTS,
@@ -31,6 +32,7 @@ const FIELD_LABELS: Record<string, string> = {
   property_address: "Property address",
   email: "Email",
   phone: "Phone",
+  alternate_phone: "Other phone",
   is_resubmission: "First submission or resubmission",
   previous_request: "Earlier request",
   project_types: "Type of project",
@@ -120,7 +122,7 @@ export default function ExteriorModificationForm() {
 
     for (const [index, file] of files.entries()) {
       const { path, token } = prepared.uploads[index];
-      const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
+      const ext = extension(file.name);
       const { error } = await supabase.storage
         .from(BUCKET)
         .uploadToSignedUrl(path, token, file, { contentType: FILE_TYPES[ext] });
@@ -141,7 +143,7 @@ export default function ExteriorModificationForm() {
 
   if (reference) {
     return (
-      <div className="rounded-sm border-2 border-green bg-[#f0f5f3] p-7.5">
+      <div className="rounded-sm border-2 border-green bg-tint p-7.5">
         <h2 ref={successRef} tabIndex={-1} className="mb-3 outline-none">
           Request {reference} received
         </h2>
@@ -250,6 +252,11 @@ export default function ExteriorModificationForm() {
               name="alternate_phone"
               type="tel"
               className={inputClass}
+              {...described("alternate_phone")}
+            />
+            <FieldError
+              name="alternate_phone"
+              message={errors.alternate_phone}
             />
           </div>
         </div>
@@ -422,11 +429,11 @@ export default function ExteriorModificationForm() {
           type="file"
           multiple
           accept=".jpg,.jpeg,.png,.heic,.pdf,image/jpeg,image/png,image/heic,application/pdf"
-          className="block w-full text-[16px] file:mr-4 file:rounded-sm file:border file:border-[#8a9aa3] file:bg-white file:px-4 file:py-2.5 file:font-semibold"
+          className="block w-full text-[16px] file:mr-4 file:rounded-sm file:border file:border-field file:bg-white file:px-4 file:py-2.5 file:font-semibold"
           {...described("attachments", true)}
         />
         <FieldError name="attachments" message={errors.attachments} />
-        <p className="mt-4 mb-0 rounded-sm bg-[#eaf0f4] p-4 text-[14px]">
+        <p className="mt-4 mb-0 rounded-sm bg-mist p-4 text-[14px]">
           <strong>Digging?</strong> Call Miss Utility at{" "}
           <a href="tel:811">811</a> or{" "}
           <a href="tel:+18005527001">(800) 552-7001</a> to have utility lines

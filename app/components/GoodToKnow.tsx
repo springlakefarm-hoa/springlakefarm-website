@@ -29,7 +29,7 @@ export default function GoodToKnow() {
     <aside aria-label="Good to know and contacting the board">
       <section
         aria-labelledby="good-to-know-heading"
-        className="rounded-sm bg-[#f0f5f3] px-7.5 py-6.5"
+        className="rounded-sm bg-tint px-7.5 py-6.5"
       >
         <h2 id="good-to-know-heading" className="text-[25px]">
           Good to know
@@ -37,7 +37,7 @@ export default function GoodToKnow() {
 
         <dl className="m-0 text-[14px]">
           {facts.map(({ term, detail }) => (
-            <div key={term} className="border-b border-[#cbdad2] py-2.5">
+            <div key={term} className="border-b border-tint-line py-2.5">
               <dt className="font-semibold">{term}</dt>
               <dd className="m-0 text-muted">{detail}</dd>
             </div>

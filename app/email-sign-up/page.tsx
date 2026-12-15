@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "../components/PageHeader";
 import SignupForm from "./SignupForm";
+import { sideHeading, withSidePanel } from "../components/styles";
 
 export const metadata: Metadata = {
   title: "Email updates",
@@ -17,16 +18,13 @@ export default function EmailSignupPage() {
         intro="News, meeting notices and reminders, a few times a year. No spam, and you can unsubscribe anytime."
       />
 
-      <div className="mx-auto grid max-w-290 grid-cols-[1.5fr_1fr] gap-18 px-8 py-11.5 mobile:grid-cols-1 mobile:gap-8 mobile:px-5.5 mobile:py-8.5">
+      <div className={withSidePanel}>
         <div>
           <SignupForm />
         </div>
 
         <aside aria-labelledby="what-heading" className="text-[14px]">
-          <h2
-            id="what-heading"
-            className="mb-2 font-sans text-[18px] font-semibold"
-          >
+          <h2 id="what-heading" className={sideHeading}>
             What you&apos;ll get
           </h2>
           <ul className="mb-4 pl-5 [&_li]:mb-1.5">

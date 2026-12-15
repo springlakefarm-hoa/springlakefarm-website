@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "../components/PageHeader";
 import Prose from "../components/Prose";
+import { pageBody } from "../components/styles";
 
 export const metadata: Metadata = {
   title: "Frequently asked questions",
@@ -99,7 +100,7 @@ export default function FaqPage() {
         intro="Quick answers to the questions residents ask most."
       />
 
-      <div className="mx-auto max-w-290 px-8 py-11.5 mobile:px-5.5 mobile:py-8.5">
+      <div className={pageBody}>
         <Prose>
           <div className="border-t border-line">
             {faqs.map(({ q, a }) => (

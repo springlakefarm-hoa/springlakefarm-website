@@ -14,7 +14,11 @@ import {
 } from "../components/FormFields";
 import { subscribe } from "./actions";
 
-const LABELS = { email: "Email" };
+const LABELS = {
+  email: "Email",
+  name: "Your name",
+  property_address: "Your address",
+};
 
 export default function SignupForm() {
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -57,7 +61,7 @@ export default function SignupForm() {
 
   if (done) {
     return (
-      <div className="rounded-sm border-2 border-green bg-[#f0f5f3] p-7.5">
+      <div className="rounded-sm border-2 border-green bg-tint p-7.5">
         <h2 ref={successRef} tabIndex={-1} className="mb-3 outline-none">
           You&apos;re on the list
         </h2>
@@ -105,7 +109,9 @@ export default function SignupForm() {
           name="name"
           autoComplete="name"
           className={inputClass}
+          {...describedBy(errors, "name")}
         />
+        <FieldError name="name" message={errors.name} />
       </div>
 
       <div className="mb-8">
@@ -120,9 +126,10 @@ export default function SignupForm() {
           id="property_address"
           name="property_address"
           autoComplete="street-address"
-          aria-describedby="property_address-hint"
           className={inputClass}
+          {...describedBy(errors, "property_address", true)}
         />
+        <FieldError name="property_address" message={errors.property_address} />
       </div>
 
       <button type="submit" aria-disabled={pending} className={submitClass}>

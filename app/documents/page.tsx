@@ -3,9 +3,10 @@ import DocumentList from "../components/DocumentList";
 import LoadError from "../components/LoadError";
 import PageHeader from "../components/PageHeader";
 import { getDocuments } from "@/lib/documents";
+import { pageBody } from "../components/styles";
 
 export const metadata: Metadata = {
-  title: "Documents and forms",
+  title: "Documents & forms",
   description:
     "Spring Lake Farm HOA governing documents, resident forms and common area surveys.",
 };
@@ -41,11 +42,11 @@ export default async function DocumentsPage() {
     <main id="main">
       <PageHeader
         eyebrow="Resident resources"
-        title="Documents and forms"
+        title="Documents & forms"
         intro="Governing documents, resident forms and surveys of the common areas."
       />
 
-      <div className="mx-auto max-w-290 px-8 py-11.5 mobile:px-5.5 mobile:py-8.5">
+      <div className={pageBody}>
         {error ? (
           <LoadError what="Documents" />
         ) : (

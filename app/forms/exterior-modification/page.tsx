@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHeader from "../../components/PageHeader";
 import { documentUrl } from "@/lib/supabase";
 import ExteriorModificationForm from "./ExteriorModificationForm";
+import { panel, sideHeading, withSidePanel } from "../../components/styles";
 
 export const metadata: Metadata = {
   title: "Exterior Modification Request",
@@ -22,17 +23,14 @@ export default function ExteriorModificationPage() {
         intro="Submit at least 30 days before work starts. It takes about 10 minutes."
       />
 
-      <div className="mx-auto grid max-w-290 grid-cols-[1.5fr_1fr] gap-18 px-8 py-11.5 mobile:grid-cols-1 mobile:gap-8 mobile:px-5.5 mobile:py-8.5">
+      <div className={withSidePanel}>
         {/* Side panel: listed first so phones and screen readers get it before the form. */}
         <aside
           aria-label="About this form"
           className="col-start-2 row-start-1 mobile:col-start-1"
         >
           <div className="sticky top-6 flex flex-col gap-6">
-            <section
-              aria-labelledby="before-heading"
-              className="rounded-sm bg-[#f0f5f3] p-6"
-            >
+            <section aria-labelledby="before-heading" className={panel}>
               <h2
                 id="before-heading"
                 className="mb-3 font-sans text-[20px] font-semibold"
@@ -50,10 +48,7 @@ export default function ExteriorModificationPage() {
             </section>
 
             <section aria-labelledby="help-heading" className="text-[14px]">
-              <h2
-                id="help-heading"
-                className="mb-2 font-sans text-[18px] font-semibold"
-              >
+              <h2 id="help-heading" className={sideHeading}>
                 Need help?
               </h2>
               <p className="mb-2">
