@@ -27,7 +27,7 @@ const sections = [
       "Download, fill out, and email completed forms to board@springlakefarm.org.",
   },
   {
-    category: "map",
+    category: "survey",
     heading: "Common area surveys",
     intro: "Surveys of the HOA's common areas from 2016.",
   },
